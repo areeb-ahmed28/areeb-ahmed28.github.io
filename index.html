@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areeb Ahmed – Robotics</title>
+<meta name="description" content="Areeb Ahmed is an MS Robotics student at Northeastern University working on reinforcement learning for legged robots, fault tolerance and sim-to-real.">
+<meta property="og:title" content="Areeb Ahmed – Robotics">
+<meta property="og:description" content="MS Robotics student at Northeastern University working on reinforcement learning for legged robots.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232F5496'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  BEFORE YOU PUBLISH: search this file for "EDIT" to find every
+  spot you need to fill in. In short:
+   1. Each project's "Code" link stays hidden until its repo
+      exists: replace YOUR-GITHUB with areeb-ahmed28 and check
+      the repo name once you've made that repo.
+   2. Put these files next to index.html (any that are missing
+      are hidden automatically once the site is online):
+        Areeb_Ahmed_Resume.pdf
+        images/headshot.jpg      (square photo, ~600x600)
+        images/go1.gif           (short clip of the Go1 walking)
+        images/kimera.png        (trajectory or drift plot)
+        files/quadruped-paper.pdf
+        files/quadruped-poster.pdf
+  ============================================================
+-->
+<style>
+  :root {
+    --paper: #F5F7FA;
+    --ink: #172030;
+    --muted: #556070;
+    --rule: #D6DDE6;
+    --blue: #2F5496;
+    --blue-wash: #E1E8F4;
+    --grey-bar: #BCC5D1;
+    --fault: #B87400;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0E141C;
+      --ink: #E3E8EF;
+      --muted: #9AA6B6;
+      --rule: #243042;
+      --blue: #8AADEA;
+      --blue-wash: #18253A;
+      --grey-bar: #3B4758;
+      --fault: #F2B440;
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Top bar */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem; flex-wrap: wrap;
+    padding: 1.4rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .top .mark { font-weight: 700; color: var(--ink); text-decoration: none; }
+  .top nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 2.5rem; align-items: start;
+    padding: 4rem 0 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 4.4rem);
+    line-height: 1.02; letter-spacing: -0.02em;
+    margin: 0 0 0.6rem; font-weight: 700;
+  }
+  .hero .role { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.6rem; }
+  .hero .bio { max-width: 36rem; margin: 0 0 1rem; }
+  .contact { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+  .contact a { font-weight: 700; }
+
+  .photo {
+    position: relative; width: 11rem; aspect-ratio: 1; border-radius: 6px; overflow: hidden;
+    background: var(--blue-wash); display: grid; place-items: center; margin-top: 0.6rem;
+  }
+  .photo span { font-size: 3rem; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Gait diagram */
+  .gait { margin: 0 0 4.5rem; padding: 1.4rem 0 0; border-top: 1px solid var(--rule); }
+  .gait svg { width: 100%; height: auto; overflow: visible; }
+  .gait-scroll { overflow-x: auto; }
+  .entry:last-child { padding-bottom: 0.5rem; }
+  .g-track { stroke: var(--rule); stroke-width: 1; }
+  .g-label { fill: var(--muted); font-size: 13px; font-family: inherit; }
+  .g-bar { fill: var(--blue); }
+  .g-fault { fill: var(--fault); }
+  .g-faultline { stroke: var(--fault); stroke-width: 2; stroke-dasharray: 4 4; }
+  .g-faulttext { fill: var(--fault); font-size: 13px; font-weight: 700; font-family: inherit; }
+  .gait figcaption { color: var(--muted); font-size: 0.92rem; max-width: 40rem; margin-top: 0.8rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .gait svg { animation: walk 2.4s cubic-bezier(.3,.1,.2,1) 0.3s both; }
+    @keyframes walk {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0 0 0); }
+    }
+  }
+
+  /* Sections */
+  section { padding: 0 0 3.5rem; }
+  h2 {
+    font-size: 1.65rem; line-height: 1.2; margin: 0 0 2rem;
+    padding-top: 1.2rem; border-top: 2px solid var(--ink);
+  }
+  .entry {
+    display: grid; grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2.5rem; padding: 0 0 3rem;
+  }
+  .entry + .entry { padding-top: 2.4rem; border-top: 1px solid var(--rule); }
+  .meta { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+  .meta p { margin: 0 0 0.5rem; }
+  .meta .when { color: var(--ink); font-weight: 700; }
+  .body { max-width: 40rem; }
+  .body h3 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 0.9rem; }
+  .body p { margin: 0 0 1rem; }
+  .body .sub { font-style: italic; color: var(--muted); margin-top: -0.5rem; }
+  .media { border-radius: 6px; margin: 0.4rem 0 1.4rem; border: 1px solid var(--rule); }
+
+  .findings { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .findings li { margin-bottom: 0.6rem; padding-left: 0.2rem; }
+  .scale { color: var(--muted); font-size: 0.95rem; }
+
+  .actions { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+  .actions a { font-weight: 700; }
+
+  /* Result bars */
+  .result { margin: 1.4rem 0 1.6rem; padding: 1.1rem 1.2rem 1rem; background: var(--blue-wash); border-radius: 6px; }
+  .result h4 { margin: 0 0 0.8rem; font-size: 1rem; }
+  .pair { margin: 0 0 0.9rem; }
+  .pair:last-of-type { margin-bottom: 0.4rem; }
+  .pair > p { margin: 0 0 0.35rem; font-size: 0.95rem; }
+  .bar-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.6rem; gap: 0.7rem; align-items: center; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .bar-row .lab { color: var(--muted); }
+  .track { height: 0.75rem; }
+  .fill { height: 100%; border-radius: 3px; background: var(--grey-bar); min-width: 3px; }
+  .fill.good { background: var(--blue); }
+  .bar-row .val { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .result .note { color: var(--muted); font-size: 0.85rem; margin: 0.6rem 0 0; }
+
+  .skills { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.5rem 2.5rem; margin: 0; }
+  .skills dt { color: var(--muted); }
+  .skills dd { margin: 0 0 0.6rem; max-width: 40rem; }
+
+  footer { border-top: 1px solid var(--rule); padding: 1.6rem 0 2.4rem; color: var(--muted); font-size: 0.92rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 1.5rem; }
+    .photo { order: -1; width: 7.5rem; margin-top: 0; }
+    .photo span { font-size: 2rem; }
+    .entry, .skills { grid-template-columns: 1fr; gap: 0.6rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+    .bar-row { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; }
+    .gait { margin-bottom: 3rem; }
+    .gait svg { min-width: 640px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="mark" href="#">Areeb Ahmed</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a data-optional href="Areeb_Ahmed_Resume.pdf">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Areeb Ahmed</h1>
+        <p class="role">MS Robotics student at Northeastern University, Boston</p>
+        <p class="bio">I work on reinforcement learning for legged robots: getting them to walk, and to keep walking when a motor fails. Before Northeastern, I spent three years designing and analyzing aircraft structures for the JF-17 fighter jet in Pakistan. I’m in the US as a Fulbright scholar.</p>
+        <!-- EDIT: update this paragraph once you land a co-op or lab role. -->
+        <p class="bio">I’m most interested in legged and humanoid robots, and in assistive robotics like exoskeletons and prosthetics. I’m looking for a robotics co-op for summer 2027 and a research role during the semester.</p>
+        <ul class="contact">
+          <li><a href="mailto:ahmed.are@northeastern.edu">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/areeb-ahmed28/">LinkedIn</a></li>
+          <li><a href="https://github.com/areeb-ahmed28">GitHub</a></li>
+          <li><a data-optional href="Areeb_Ahmed_Resume.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+      <div class="photo">
+        <span aria-hidden="true">AA</span>
+        <!-- EDIT: add images/headshot.jpg; the initials show until you do -->
+        <img src="images/headshot.jpg" alt="Photo of Areeb Ahmed" onerror="this.remove()">
+      </div>
+    </div>
+
+    <figure class="gait">
+<div class="gait-scroll"><svg viewBox="0 0 960 150" role="img" aria-labelledby="gait-cap"><line class="g-track" x1="104" y1="24" x2="104" y2="144"/>
+<text class="g-label" x="90" y="47" text-anchor="end">Front left</text>
+<line class="g-track" x1="104" y1="42.0" x2="944" y2="42.0"/>
+<rect class="g-bar" x="104.0" y="34" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="209.0" y="34" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="314.0" y="34" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="419.0" y="34" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="524.0" y="34" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="629.0" y="34" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="734.0" y="34" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="839.0" y="34" width="69.3" height="16" rx="3"/>
+<text class="g-label" x="90" y="75" text-anchor="end">Front right</text>
+<line class="g-track" x1="104" y1="70.0" x2="944" y2="70.0"/>
+<rect class="g-bar" x="156.5" y="62" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="261.5" y="62" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="366.5" y="62" width="60.9" height="16" rx="3"/>
+<rect class="g-bar g-fault" x="471.5" y="62" width="37.8" height="16" rx="3"/>
+<rect class="g-bar g-fault" x="576.5" y="62" width="37.8" height="16" rx="3"/>
+<rect class="g-bar g-fault" x="681.5" y="62" width="37.8" height="16" rx="3"/>
+<rect class="g-bar g-fault" x="786.5" y="62" width="37.8" height="16" rx="3"/>
+<rect class="g-bar g-fault" x="891.5" y="62" width="37.8" height="16" rx="3"/>
+<text class="g-label" x="90" y="103" text-anchor="end">Rear left</text>
+<line class="g-track" x1="104" y1="98.0" x2="944" y2="98.0"/>
+<rect class="g-bar" x="156.5" y="90" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="261.5" y="90" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="366.5" y="90" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="471.5" y="90" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="576.5" y="90" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="681.5" y="90" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="786.5" y="90" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="891.5" y="90" width="52.5" height="16" rx="3"/>
+<text class="g-label" x="90" y="131" text-anchor="end">Rear right</text>
+<line class="g-track" x1="104" y1="126.0" x2="944" y2="126.0"/>
+<rect class="g-bar" x="104.0" y="118" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="209.0" y="118" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="314.0" y="118" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="419.0" y="118" width="60.9" height="16" rx="3"/>
+<rect class="g-bar" x="524.0" y="118" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="629.0" y="118" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="734.0" y="118" width="69.3" height="16" rx="3"/>
+<rect class="g-bar" x="839.0" y="118" width="69.3" height="16" rx="3"/>
+<line class="g-faultline" x1="456.8" y1="20" x2="456.8" y2="142"/>
+<text class="g-faulttext" x="448.8" y="17" text-anchor="end">Front-right knee weakened</text></svg></div>
+      <figcaption id="gait-cap">An illustration of a trotting gait. Each bar is a foot on the ground, and diagonal legs land together. The dashed line marks a knee fault injected mid-walk, the kind of test my quadruped project runs.</figcaption>
+    </figure>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+
+      <article class="entry">
+        <div class="meta">
+          <p class="when">Oct – Dec 2026</p>
+          <p>CS 5180 Reinforcement Learning, Northeastern</p>
+          <p>Solo project, in simulation</p>
+        </div>
+        <div class="body">
+          <h3>Fault-tolerant quadruped locomotion with PPO and SAC</h3>
+          <img class="media" src="images/go1.gif" alt="Simulated Unitree Go1 quadruped walking in MuJoCo" onerror="this.remove()">
+          <p>I trained a simulated Unitree Go1 to walk in MuJoCo with PPO and SAC, using the Stable-Baselines3 implementations. Then I damaged it on purpose: weakened knee motors, a knee failing mid-walk, and an off-center payload. I wanted to know which learned gaits survive hardware faults, and whether training on randomly damaged bodies helps.</p>
+          <p>Getting a clean walk took most of the work. The robot found six ways to game the reward, including crab-walking, running on three legs, walking backwards and kneeling. I built gait-analysis tools (weight share per foot, duty factor, footfall plots) to catch each one, and reshaped the reward until they stopped.</p>
+
+          <div class="result">
+            <h4>Training on randomly damaged bodies</h4>
+            <div class="pair">
+              <p>Falls with one knee at half strength</p>
+              <div class="bar-row"><span class="lab">Normal training</span><div class="track"><div class="fill" style="width:39%"></div></div><span class="val">39%</span></div>
+              <div class="bar-row"><span class="lab">Random bodies</span><div class="track"><div class="fill good" style="width:3%"></div></div><span class="val">3%</span></div>
+            </div>
+            <div class="pair">
+              <p>Falls when each knee in turn weakens mid-walk</p>
+              <div class="bar-row"><span class="lab">Normal training</span><div class="track"><div class="fill" style="width:61%"></div></div><span class="val">61%</span></div>
+              <div class="bar-row"><span class="lab">Random bodies</span><div class="track"><div class="fill good" style="width:5%"></div></div><span class="val">5%</span></div>
+            </div>
+            <p class="note">SAC, averaged over 3 seeds. The randomized policies trained on a new body every episode, with each knee at 50–100% strength and a 0–3 kg payload.</p>
+          </div>
+
+          <ul class="findings">
+            <li>Default PPO couldn’t learn the task. After tuning it (normalization, larger networks, parallel environments), its falls on a healthy robot dropped from 58% to 14%.</li>
+            <li>The two algorithms broke in opposite ways. SAC carried about 70% of its weight on its front legs and fell most when a front knee weakened. PPO spread its weight evenly and barely noticed knee damage, but fell in 69% of walks with 3 kg over its head, against 14% for SAC.</li>
+            <li>More exploration made SAC tougher. With a weakened knee, it fell in 81% of walks with less exploration, 39% with the automatic setting, and 1% with more.</li>
+          </ul>
+          <p class="scale">50+ training runs, about 200 million simulated steps, and 7,200 test episodes, with 3 seeds per setting.</p>
+          <ul class="actions">
+            <li><a data-optional href="files/quadruped-paper.pdf">Paper (PDF)</a></li>
+            <li><a data-optional href="files/quadruped-poster.pdf">Poster (PDF)</a></li>
+            <!-- EDIT: replace YOUR-GITHUB and the repo name -->
+            <li><a href="https://github.com/YOUR-GITHUB/go1-fault-tolerant-locomotion">Code</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <p class="when">Nov – Dec 2026</p>
+          <p>EECE 5554 Robotics Sensing and Navigation, Northeastern</p>
+          <p>Team of four; the work below is mine</p>
+        </div>
+        <div class="body">
+          <h3>Visual-inertial SLAM on a Northeastern robot</h3>
+          <img class="media" src="images/kimera.png" alt="Kimera-VIO trajectory on the NUFR-M3F loop" onerror="this.remove()">
+          <p>Our team evaluated Kimera, an open-source visual-inertial SLAM system, on data from Northeastern’s NUFR-M3F robot. I got Kimera-VIO (C++, GTSAM) running in Docker on the robot’s data, wrote a Python converter for its rosbags (2,548 stereo pairs and 25,480 IMU samples), and chained the Kalibr camera-IMU calibrations.</p>
+          <p>The first runs diverged by 11.9 km. I traced this to vision outlier thresholds tuned for a different camera. Rescaling them, and letting the IMU initialize while the robot was already moving, closed the 53.5 m loop.</p>
+          <p>For ground truth, I combined a stereo-triangulated AprilTag with KISS-ICP lidar odometry. That also exposed a 14–31% scale error that end-of-loop drift alone missed.</p>
+
+          <div class="result">
+            <h4>End-of-loop drift on the 53.5 m loop</h4>
+            <div class="pair">
+              <div class="bar-row"><span class="lab">Without loop closure</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">2.26 m</span></div>
+              <div class="bar-row"><span class="lab">With loop closure</span><div class="track"><div class="fill good" style="width:4%"></div></div><span class="val">0.09 m</span></div>
+            </div>
+          </div>
+          <ul class="actions">
+            <!-- EDIT: replace YOUR-GITHUB and the repo name, or delete this line -->
+            <li><a href="https://github.com/YOUR-GITHUB/kimera-nufr-evaluation">Code</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="meta">
+          <p class="when">Apr 2023</p>
+          <p>Final year project, GIKI</p>
+          <p>Team project, top 3 in Mechanical Engineering</p>
+        </div>
+        <div class="body">
+          <h3>Voice-controlled assistive robotic arm</h3>
+          <p>A robot arm that picks up objects when you ask for them out loud. I led the team and built the voice-command module: a TF-IDF and linear SVM classifier trained on a dataset of 500+ sentences I wrote myself, reaching over 90% accuracy and precision.</p>
+          <p>The team combined it with an object detector (SSD MobileNet V2, then YOLOv5 with oriented bounding boxes) and a 6-DOF Niryo One arm. Each scan-to-grasp cycle took under 50 seconds.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <article class="entry">
+        <div class="meta">
+          <p class="when">Aug 2023 – Jul 2026</p>
+          <p>Aerospace Design and Innovation Centre (ADIC), Kamra, Pakistan</p>
+        </div>
+        <div class="body">
+          <h3>Design Engineer, Structures &amp; Loads</h3>
+          <p>I worked on the JF-17 fighter jet’s midlife upgrade. I designed 8 of the 15 new avionics baseplates in CATIA and SOLIDWORKS, checked each one against on-aircraft measurements and 3D-printed fit prototypes, and reran finite element load cases in FEMAP to keep stresses within limits.</p>
+          <p>I also co-developed the aircraft’s global finite element model, working from legacy reports with no source model, and wrote a FEMAP add-on in Visual Basic that automated node selection for connector elements and fastener analysis.</p>
+          <p>Checking models against real hardware was a big part of that job, and it’s the same problem I care about in robotics: closing the gap between simulation and the real robot.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <article class="entry">
+        <div class="meta">
+          <p class="when">May 2028</p>
+          <p>Northeastern University, Boston</p>
+        </div>
+        <div class="body">
+          <h3>MS in Robotics</h3>
+          <p class="sub">Concentration in Electrical and Computer Engineering</p>
+          <p>GPA 4.00/4.00. Fulbright scholar, with a 75% Northeastern tuition scholarship.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="meta">
+          <p class="when">Jun 2023</p>
+          <p>Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI), Pakistan</p>
+        </div>
+        <div class="body">
+          <h3>BS in Mechanical Engineering</h3>
+          <p>GPA 3.69/4.00. Dean’s Honor Roll seven times.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Tools I use</h2>
+      <dl class="skills">
+        <dt>Robot learning</dt>
+        <dd>Python, PyTorch, Stable-Baselines3, Gymnasium, MuJoCo</dd>
+        <dt>Robotics and perception</dt>
+        <dd>ROS, GTSAM, OpenCV, Kalibr, Docker, Linux</dd>
+        <dt>Mechanical design</dt>
+        <dd>CATIA, SOLIDWORKS, ANSYS, FEMAP, NASTRAN, MATLAB</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>Areeb Ahmed, Boston. Reach me at <a href="mailto:ahmed.are@northeastern.edu">ahmed.are@northeastern.edu</a>.</span>
+    <span>Last updated December 2026</span>
+  </footer>
+</div>
+
+<script>
+  // Hide links that are not ready yet, so the live site never shows a broken link.
+  function hideLink(a) {
+    var li = a.closest('li');
+    (li || a).remove();
+  }
+  // GitHub links still holding the placeholder username
+  document.querySelectorAll('a[href*="YOUR-GITHUB"]').forEach(hideLink);
+  // Local files (CV, paper, poster): hide any that are not uploaded yet
+  if (location.protocol.indexOf('http') === 0) {
+    document.querySelectorAll('a[data-optional]').forEach(function (a) {
+      fetch(a.getAttribute('href'), { method: 'HEAD' })
+        .then(function (r) { if (!r.ok) hideLink(a); })
+        .catch(function () { hideLink(a); });
+    });
+  }
+</script>
+</body>
+</html>
