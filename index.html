@@ -377,12 +377,18 @@
         <div class="meta">
           <p class="when">Apr 2023</p>
           <p>Final year project, GIKI</p>
-          <p>Team project, top 3 in Mechanical Engineering</p>
+          <p>Team of three, with Ahmad Hassan and Murtaza Shah Rashdi</p>
+          <p>Top 3 final year project in Mechanical Engineering</p>
         </div>
         <div class="body">
           <h3>Voice-controlled assistive robotic arm</h3>
-          <p>A robot arm that picks up objects when you ask for them out loud. I led the team and built the voice-command module: a TF-IDF and linear SVM classifier trained on a dataset of 500+ sentences I wrote myself, reaching over 90% accuracy and precision.</p>
-          <p>The team combined it with an object detector (SSD MobileNet V2, then YOLOv5 with oriented bounding boxes) and a 6-DOF Niryo One arm. Each scan-to-grasp cycle took under 50 seconds.</p>
+          <figure class="clip">
+            <video src="videos/fyp-open-house.mp4" poster="videos/fyp-open-house.jpg" controls playsinline preload="none" aria-label="Open house demo: the system reads out the objects on the table, the user asks for one, and the robot arm picks it up"></video>
+            <figcaption>Our open house demo. The system scans the table, reads out what it sees and asks which object you want; the arm then picks it up. Turn the sound on to hear the conversation.</figcaption>
+          </figure>
+          <p>A robot arm built to help visually impaired people reach things. A camera scans the table, the system tells the user which objects it found and asks which one they want, and a 6-DOF Niryo One arm picks up the one they name.</p>
+          <p>I built the voice side. Speech is transcribed with Google’s speech recognition, then a TF-IDF and linear SVM classifier I trained decides whether the sentence is a real pick-up command. I wrote its training set from scratch, over 500 differently phrased sentences like “pick up the biscuit”, and it reached over 90% accuracy and precision. If a command isn’t clear, the system asks the user to say it again.</p>
+          <p>Ahmad built the object detector and Murtaza the robot control. To give the gripper each object’s rotation angle, the team moved from SSD MobileNet V2 with a separate contour step to a YOLOv5 model with oriented bounding boxes, and moved the processing from a Raspberry Pi 3 to laptops for speed. A full scan-to-grasp cycle took under 50 seconds.</p>
         </div>
       </article>
     </section>
