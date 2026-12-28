@@ -23,7 +23,6 @@
       are hidden automatically once the site is online):
         Areeb_Ahmed_Resume.pdf
         images/headshot.jpg      (square photo, ~600x600)
-        images/go1.gif           (short clip of the Go1 walking)
         images/kimera.png        (trajectory or drift plot)
         files/quadruped-paper.pdf
         files/quadruped-poster.pdf
@@ -148,6 +147,13 @@
   .body p { margin: 0 0 1rem; }
   .body .sub { font-style: italic; color: var(--muted); margin-top: -0.5rem; }
   .media { border-radius: 6px; margin: 0.4rem 0 1.4rem; border: 1px solid var(--rule); }
+  .clip { margin: 0.4rem 0 1.4rem; }
+  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 880 / 496; border-radius: 6px; background: #2A4563; }
+  .clip figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.55rem; }
+  .clip-pair { margin-top: 1.6rem; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .clip-label { font-size: 0.9rem; line-height: 1.45; margin: 0.5rem 0 0; color: var(--muted); }
+  .clip-label strong { color: var(--ink); }
 
   .poster { display: block; margin: 1.2rem 0 0; }
   .poster img { border-radius: 6px; border: 1px solid var(--rule); }
@@ -186,6 +192,7 @@
     .entry, .skills { grid-template-columns: 1fr; gap: 0.6rem; }
     .meta { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
     .bar-row { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; }
+    .pair-grid { grid-template-columns: 1fr; gap: 1.2rem; }
     .gait { margin-bottom: 3rem; }
     .gait svg { min-width: 640px; }
   }
@@ -286,9 +293,26 @@
         </div>
         <div class="body">
           <h3>Fault-tolerant quadruped locomotion with PPO and SAC</h3>
-          <img class="media" src="images/go1.gif" alt="Simulated Unitree Go1 quadruped walking in MuJoCo" onerror="this.remove()">
+          <figure class="clip">
+            <video src="videos/walk.mp4" poster="videos/walk.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simulated Unitree Go1 quadruped walking forward across a checkerboard floor"></video>
+            <figcaption>SAC trained on randomly damaged bodies, walking on an undamaged Go1. Real time, in simulation.</figcaption>
+          </figure>
           <p>I trained a simulated Unitree Go1 to walk in MuJoCo with PPO and SAC, using the Stable-Baselines3 implementations. Then I damaged it on purpose: weakened knee motors, a knee failing mid-walk, and an off-center payload. I wanted to know which learned gaits survive hardware faults, and whether training on randomly damaged bodies helps.</p>
           <p>Getting a clean walk took most of the work. The robot found six ways to game the reward, including crab-walking, running on three legs, walking backwards and kneeling. I built gait-analysis tools (weight share per foot, duty factor, footfall plots) to catch each one, and reshaped the reward until they stopped.</p>
+
+          <figure class="clip clip-pair">
+            <div class="pair-grid">
+              <div>
+                <video src="videos/knee50-healthy-trained.mp4" poster="videos/knee50-healthy-trained.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Go1 with a weakened knee stumbling and falling onto its back"></video>
+                <p class="clip-label"><strong>Trained on a healthy body only</strong><br>Falls after 3.7 s. This robot fell in all 50 test walks.</p>
+              </div>
+              <div>
+                <video src="videos/knee50-random-trained.mp4" poster="videos/knee50-random-trained.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Go1 with a weakened knee walking steadily forward"></video>
+                <p class="clip-label"><strong>Trained on randomly damaged bodies</strong><br>Keeps walking. This robot fell in 1 of 50.</p>
+              </div>
+            </div>
+            <figcaption>Same damage in both: the front-left knee at half strength, on the far side of the robot. One example walk each, in real time. The healthy-trained robot shown is the least robust of three training seeds; the other two fell in 10% and 6% of walks.</figcaption>
+          </figure>
 
           <div class="result">
             <h4>Training on randomly damaged bodies</h4>
@@ -325,17 +349,18 @@
         <div class="meta">
           <p class="when">Nov – Dec 2026</p>
           <p>EECE 5554 Robotics Sensing and Navigation, Northeastern</p>
-          <p>Team of four; the work below is mine</p>
+          <p>Team of four, with Matthew Avison, Ruize Hou and Ahmad Hassan</p>
         </div>
         <div class="body">
-          <h3>Visual-inertial SLAM on a Northeastern robot</h3>
+          <h3>Testing Kimera visual-inertial SLAM on EuRoC and a Northeastern robot</h3>
           <img class="media" src="images/kimera.png" alt="Kimera-VIO trajectory on the NUFR-M3F loop" onerror="this.remove()">
-          <p>Our team evaluated Kimera, an open-source visual-inertial SLAM system, on data from Northeastern’s NUFR-M3F robot. I got Kimera-VIO (C++, GTSAM) running in Docker on the robot’s data, wrote a Python converter for its rosbags (2,548 stereo pairs and 25,480 IMU samples), and chained the Kalibr camera-IMU calibrations.</p>
-          <p>The first runs diverged by 11.9 km. I traced this to vision outlier thresholds tuned for a different camera. Rescaling them, and letting the IMU initialize while the robot was already moving, closed the loop.</p>
-          <p>For ground truth, I combined a stereo-triangulated AprilTag with KISS-ICP lidar odometry. The loop is about 74 m long by lidar. Without loop closure, Kimera’s estimate ended 2.26 m off (about 3% of the loop); with it, 0.09 m. The ground truth also exposed a 14–31% scale error that end-of-loop drift alone missed.</p>
+          <p>We tested Kimera, an open-source visual-inertial SLAM system (Rosinol et al., ICRA 2020), against its paper’s claims: on all 11 EuRoC sequences, and on Northeastern’s NUFR-M3F robot driving a loop of about 74 m in the ISEC building.</p>
+          <p>Kimera’s odometry lived up to the paper, but its loop closure didn’t. On EuRoC, loop closure made the result worse on all 11 sequences, and we traced it to false loops: 30–50% of the loops it detected were likely wrong. On our robot, where drift was far larger, loop closure did help.</p>
+          <p>My own work centered on the Northeastern robot. I got Kimera-VIO (C++, GTSAM) running in Docker on its data, wrote a Python converter for its rosbags (2,548 stereo pairs and 25,480 IMU samples), and chained the Kalibr camera-IMU calibrations. The first runs diverged by 11.9 km; I traced this to vision outlier thresholds tuned for a different camera, and rescaling them, plus letting the IMU initialize while the robot was already moving, closed the loop.</p>
+          <p>For ground truth, I combined a stereo-triangulated AprilTag with KISS-ICP lidar odometry. In my runs, Kimera’s estimate ended 2.26 m off without loop closure (about 3% of the loop) and 0.09 m off with it. The ground truth also exposed a 14–31% scale error that end-of-loop drift alone missed.</p>
 
           <div class="result">
-            <h4>End-of-loop drift on the ~74 m loop</h4>
+            <h4>End-of-loop drift on the ~74 m loop, my runs</h4>
             <div class="pair">
               <div class="bar-row"><span class="lab">Without loop closure</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">2.26 m</span></div>
               <div class="bar-row"><span class="lab">With loop closure</span><div class="track"><div class="fill good" style="width:4%"></div></div><span class="val">0.09 m</span></div>
@@ -427,6 +452,12 @@
   function hideLink(a) {
     var li = a.closest('li');
     (li || a).remove();
+  }
+  // Visitors who prefer reduced motion get paused clips with play controls
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) {
+      v.removeAttribute('autoplay'); v.pause(); v.controls = true;
+    });
   }
   // GitHub links still holding the placeholder username
   document.querySelectorAll('a[href*="YOUR-GITHUB"]').forEach(hideLink);
